@@ -1,11 +1,20 @@
 "use client"
 
+import Link from "next/link"
 import { useEffect, useRef, useState } from "react"
 
-import { nav } from "@/lib/data"
 import { cn } from "@/lib/utils"
 
-export function Header() {
+type Item = { href: string; label: string }
+
+export function Header({
+  items,
+  cross,
+}: {
+  items: Item[]
+  /** A link to the other page of the site, shown at the end of the nav. */
+  cross: Item
+}) {
   const [current, setCurrent] = useState<string | null>(null)
   const bar = useRef<HTMLDivElement>(null)
 
@@ -46,17 +55,17 @@ export function Header() {
   return (
     <header className="sticky top-0 z-30 border-b border-ink bg-background/95 backdrop-blur">
       <div className="mx-auto flex h-[60px] max-w-[1400px] items-center gap-8 px-[clamp(20px,5vw,72px)] max-[760px]:gap-3">
-        <a
-          href="#top"
+        <Link
+          href="/"
           className="font-heading text-xl font-medium tracking-[0.08em] whitespace-nowrap text-ink uppercase no-underline max-[760px]:text-[17px]"
         >
           Matcha Tokyo.
-        </a>
+        </Link>
         <nav
           aria-label="Sections"
           className="ml-auto flex gap-1 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
         >
-          {nav.map((n) => (
+          {items.map((n) => (
             <a
               key={n.href}
               href={n.href}
@@ -69,6 +78,12 @@ export function Header() {
               {n.label}
             </a>
           ))}
+          <Link
+            href={cross.href}
+            className="ml-2 rounded-full border border-ink px-3.5 py-1.5 text-[13.5px] tracking-[0.03em] whitespace-nowrap text-ink no-underline hover:bg-ink hover:text-background"
+          >
+            {cross.label}
+          </Link>
         </nav>
       </div>
       <div

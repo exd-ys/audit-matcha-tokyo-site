@@ -9,6 +9,7 @@ import {
   Scores,
 } from "@/components/sections/rest"
 import { Header } from "@/components/site/header"
+import { nav } from "@/lib/data"
 
 export default function Page() {
   return (
@@ -19,7 +20,7 @@ export default function Page() {
       >
         Skip to content
       </a>
-      <Header />
+      <Header items={nav} cross={{ href: "/qa-audit", label: "QA audit" }} />
       <main id="main">
         <Hero />
         <Overview />
