@@ -1,19 +1,36 @@
-import { Button } from "@/components/ui/button"
+import { Fixes } from "@/components/sections/fixes"
+import { Findings } from "@/components/sections/findings"
+import { Hero, Overview } from "@/components/sections/hero-overview"
+import {
+  Benchmarks,
+  Footer,
+  Ideas,
+  Limits,
+  Scores,
+} from "@/components/sections/rest"
+import { Header } from "@/components/site/header"
 
 export default function Page() {
   return (
-    <div className="flex min-h-svh p-6">
-      <div className="flex max-w-md min-w-0 flex-col gap-4 text-sm leading-loose">
-        <div>
-          <h1 className="font-medium">Project ready!</h1>
-          <p>You may now add components and start building.</p>
-          <p>We&apos;ve already added the button component for you.</p>
-          <Button className="mt-2">Button</Button>
-        </div>
-        <div className="font-mono text-xs text-muted-foreground">
-          (Press <kbd>d</kbd> to toggle dark mode)
-        </div>
-      </div>
-    </div>
+    <>
+      <a
+        href="#main"
+        className="absolute -left-[999px] top-2 z-40 bg-ink px-3.5 py-2 text-white focus:left-2"
+      >
+        Skip to content
+      </a>
+      <Header />
+      <main id="main">
+        <Hero />
+        <Overview />
+        <Findings />
+        <Scores />
+        <Fixes />
+        <Benchmarks />
+        <Ideas />
+        <Limits />
+      </main>
+      <Footer />
+    </>
   )
 }
