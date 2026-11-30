@@ -15,7 +15,7 @@ import {
   TableRow,
 } from "@/components/ui/table"
 import { qaCases } from "@/lib/qa-cases"
-import { newlySeen, notTestable, qaNav, retests, traceability } from "@/lib/qa-extra"
+import { criteria, newlySeen, notTestable, qaNav, retests, traceability } from "@/lib/qa-extra"
 import { cn } from "@/lib/utils"
 
 export const metadata: Metadata = {
@@ -155,6 +155,59 @@ export default function QaAuditPage() {
               </div>
             </Split>
           </div>
+        </Band>
+
+        <Band id="criteria">
+          <Split even>
+            <Reveal>
+              <H2>Acceptance criteria.</H2>
+            </Reveal>
+            <Reveal>
+              <Lead>
+                The app has no written acceptance criteria, so these twelve were derived. Six are
+                rules the app states on its own screens (quoted below). Six are my expectation of
+                ordinary behaviour, marked as such. Every case points to one of them.
+              </Lead>
+            </Reveal>
+          </Split>
+          <div className="mt-12 overflow-x-auto">
+            <Table>
+              <TableHeader>
+                <TableRow>
+                  <TableHead>ID</TableHead>
+                  <TableHead>Criterion</TableHead>
+                  <TableHead>Source</TableHead>
+                  <TableHead>Where it comes from</TableHead>
+                </TableRow>
+              </TableHeader>
+              <TableBody>
+                {criteria.map((c) => (
+                  <TableRow key={c.id}>
+                    <TableCell className="font-bold">{c.id}</TableCell>
+                    <TableCell className="min-w-[260px] max-w-[48ch] whitespace-normal">{c.text}</TableCell>
+                    <TableCell>
+                      <span
+                        className={cn(
+                          "inline-block rounded-full border px-2.5 py-0.5 text-xs font-bold whitespace-nowrap",
+                          c.source === "stated"
+                            ? "border-tea-d bg-mint text-tea-d"
+                            : "border-amber bg-[#f7eee3] text-amber"
+                        )}
+                      >
+                        {c.source === "stated" ? "Stated by the app" : "Auditor’s expectation"}
+                      </span>
+                    </TableCell>
+                    <TableCell className="min-w-[260px] max-w-[52ch] whitespace-normal">{c.where}</TableCell>
+                  </TableRow>
+                ))}
+              </TableBody>
+            </Table>
+          </div>
+          <Small className="mt-5">
+            Cases tagged [Flag] re-test a first-pass finding and are filed under the nearest
+            criterion. Cases tagged [Strategy] (TC-47 to TC-54) check technique-driven or technical
+            thresholds and have no criterion.
+          </Small>
         </Band>
 
         <Band id="cases" tone="alt">

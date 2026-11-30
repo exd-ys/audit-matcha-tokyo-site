@@ -12,6 +12,7 @@ import {
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import type { QaCase, QaStatus } from "@/lib/qa-cases"
+import { criterionFor } from "@/lib/qa-extra"
 import { cn } from "@/lib/utils"
 
 const statusStyle: Record<QaStatus, string> = {
@@ -160,6 +161,10 @@ export function CaseTable({ cases }: { cases: QaCase[] }) {
             <AccordionContent>
               <div className="grid grid-cols-[minmax(0,1fr)_auto] gap-8 px-1 pt-2 pb-7 pl-[100px] max-[860px]:grid-cols-1 max-[860px]:pl-1">
                 <dl className="grid max-w-[68ch] gap-3 text-[14.5px] leading-relaxed">
+                  <div>
+                    <dt className="text-xs font-bold tracking-[0.08em] text-mute uppercase">Acceptance criterion</dt>
+                    <dd>{criterionFor(c.id)}</dd>
+                  </div>
                   <div>
                     <dt className="text-xs font-bold tracking-[0.08em] text-mute uppercase">What was seen</dt>
                     <dd>{c.note}</dd>

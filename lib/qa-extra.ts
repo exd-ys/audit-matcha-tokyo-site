@@ -1,5 +1,6 @@
 export const qaNav = [
   { href: "#summary", label: "Summary" },
+  { href: "#criteria", label: "Criteria" },
   { href: "#cases", label: "Test cases" },
   { href: "#retests", label: "Re-tests" },
   { href: "#coverage", label: "Coverage" },
@@ -121,3 +122,38 @@ export const traceability = [
   ["AC-11", "A Notifications screen exists", "TC-40", "gap", "TC-41", "auditor"],
   ["AC-12", "FAQ, Support, Settings, About, Payment Methods exist", "TC-42 to TC-46", "gap", "gap", "auditor"],
 ]
+
+export const criteria: {
+  id: string
+  text: string
+  source: "stated" | "auditor"
+  where: string
+}[] = [
+  { id: "AC-1", text: "Location is used to show nearby stores and their menus.", source: "stated", where: "Location screen: “Enabling Location Services allows us to… Show nearby stores and the products available on their menus.”" },
+  { id: "AC-2", text: "Stores are listed with their distance, and a store that is closed is marked Closed and cannot be selected.", source: "stated", where: "Select Store shows distances, a Closed chip, and a disabled “Select this store”." },
+  { id: "AC-3", text: "A drink that cannot be ordered at the chosen store is marked Unavailable.", source: "stated", where: "Menu badge “Unavailable” on a card." },
+  { id: "AC-4", text: "The basket shows the items added, and totals follow quantity × price.", source: "auditor", where: "Auditor’s expectation of ordinary basket behaviour; the app states no rule." },
+  { id: "AC-5", text: "Checkout lists the pickup store and time, the items, vouchers and a payment method before an order can be placed.", source: "auditor", where: "Describes what the checkout screen shows; not a written rule." },
+  { id: "AC-6", text: "One matcha leaf is earned for every ₱50 spent on any product.", source: "stated", where: "Loyalty Program › How It Works: “Earn one (1) matcha leaf for every ₱50 spent on any product”; FAQ: leaves are “automatically added to your account with every purchase”." },
+  { id: "AC-7", text: "Tiers run Matcha Baby 0–90, Madeleine 91–200, Matchaholic 201–340, Matcha Lover 341–500+, and the card says how many leaves are left to the next tier.", source: "stated", where: "Loyalty Program › How It Works lists the ranges; the card reads “You are N matcha leaves away from the next tier.”" },
+  { id: "AC-8", text: "The wallet shows a balance (maximum ₱20,000) and a transaction history that adds up.", source: "auditor", where: "“Max Balance: ₱20,000” is on the card; the history rule is the auditor’s expectation." },
+  { id: "AC-9", text: "An order moves through Preparing, Ready for pickup and Collected and then appears under Completed.", source: "stated", where: "Order tracker labels; Orders has Active and Completed tabs." },
+  { id: "AC-10", text: "Five tabs open five screens, and Back returns to the screen the person came from.", source: "auditor", where: "Tabs are visible; the Back behaviour is an Android norm, not stated by the app." },
+  { id: "AC-11", text: "A Notifications screen exists and explains an empty state.", source: "auditor", where: "The bell opens Notifications; Settings lists Order Updates and Promotions." },
+  { id: "AC-12", text: "FAQ, Contact Support, Settings, About and Payment Methods are reachable from Account.", source: "auditor", where: "Account menu entries; no written rule." },
+]
+
+const ranges: [number, number, string][] = [
+  [1, 4, "AC-1"], [5, 9, "AC-2"], [10, 13, "AC-3"], [14, 18, "AC-4"],
+  [19, 23, "AC-5"], [24, 25, "AC-6"], [26, 29, "AC-7"], [30, 31, "AC-8"],
+  [32, 35, "AC-9"], [36, 39, "AC-10"], [40, 41, "AC-11"], [42, 46, "AC-12"],
+]
+
+/** The acceptance criterion a case belongs to, as text. Strategy cases TC-47 to TC-54 have none. */
+export function criterionFor(caseId: string): string {
+  const n = Number(caseId.replace("TC-", ""))
+  const hit = ranges.find(([lo, hi]) => n >= lo && n <= hi)
+  if (!hit) return "None. This is a technique-driven or technical check (origin: Strategy)."
+  const c = criteria.find((x) => x.id === hit[2])!
+  return `${c.id}: ${c.text}`
+}
