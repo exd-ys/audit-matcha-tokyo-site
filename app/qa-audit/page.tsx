@@ -164,7 +164,7 @@ export default function QaAuditPage() {
             </Reveal>
             <Reveal>
               <Lead>
-                The app has no written acceptance criteria, so these twelve were derived. Six are
+                The app has no written acceptance criteria, so these twelve were derived and written as Given, When, Then scenarios. Six are
                 rules the app states on its own screens (quoted below). Six are my expectation of
                 ordinary behaviour, marked as such. Every case points to one of them.
               </Lead>
@@ -175,7 +175,7 @@ export default function QaAuditPage() {
               <TableHeader>
                 <TableRow>
                   <TableHead>ID</TableHead>
-                  <TableHead>Criterion</TableHead>
+                  <TableHead>Given · When · Then</TableHead>
                   <TableHead>Source</TableHead>
                   <TableHead>Where it comes from</TableHead>
                 </TableRow>
@@ -184,7 +184,11 @@ export default function QaAuditPage() {
                 {criteria.map((c) => (
                   <TableRow key={c.id}>
                     <TableCell className="font-bold">{c.id}</TableCell>
-                    <TableCell className="min-w-[260px] max-w-[48ch] whitespace-normal">{c.text}</TableCell>
+                    <TableCell className="min-w-[320px] max-w-[56ch] whitespace-normal">
+                      <p className="mb-1.5"><b className="mr-1.5 text-xs tracking-[0.08em] text-mute uppercase">Given</b>{c.given}</p>
+                      <p className="mb-1.5"><b className="mr-1.5 text-xs tracking-[0.08em] text-mute uppercase">When</b>{c.when}</p>
+                      <p><b className="mr-1.5 text-xs tracking-[0.08em] text-mute uppercase">Then</b>{c.then}</p>
+                    </TableCell>
                     <TableCell>
                       <span
                         className={cn(

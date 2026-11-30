@@ -125,22 +125,24 @@ export const traceability = [
 
 export const criteria: {
   id: string
-  text: string
   source: "stated" | "auditor"
+  given: string
+  when: string
+  then: string
   where: string
 }[] = [
-  { id: "AC-1", text: "Location is used to show nearby stores and their menus.", source: "stated", where: "Location screen: “Enabling Location Services allows us to… Show nearby stores and the products available on their menus.”" },
-  { id: "AC-2", text: "Stores are listed with their distance, and a store that is closed is marked Closed and cannot be selected.", source: "stated", where: "Select Store shows distances, a Closed chip, and a disabled “Select this store”." },
-  { id: "AC-3", text: "A drink that cannot be ordered at the chosen store is marked Unavailable.", source: "stated", where: "Menu badge “Unavailable” on a card." },
-  { id: "AC-4", text: "The basket shows the items added, and totals follow quantity × price.", source: "auditor", where: "Auditor’s expectation of ordinary basket behaviour; the app states no rule." },
-  { id: "AC-5", text: "Checkout lists the pickup store and time, the items, vouchers and a payment method before an order can be placed.", source: "auditor", where: "Describes what the checkout screen shows; not a written rule." },
-  { id: "AC-6", text: "One matcha leaf is earned for every ₱50 spent on any product.", source: "stated", where: "Loyalty Program › How It Works: “Earn one (1) matcha leaf for every ₱50 spent on any product”; FAQ: leaves are “automatically added to your account with every purchase”." },
-  { id: "AC-7", text: "Tiers run Matcha Baby 0–90, Madeleine 91–200, Matchaholic 201–340, Matcha Lover 341–500+, and the card says how many leaves are left to the next tier.", source: "stated", where: "Loyalty Program › How It Works lists the ranges; the card reads “You are N matcha leaves away from the next tier.”" },
-  { id: "AC-8", text: "The wallet shows a balance (maximum ₱20,000) and a transaction history that adds up.", source: "auditor", where: "“Max Balance: ₱20,000” is on the card; the history rule is the auditor’s expectation." },
-  { id: "AC-9", text: "An order moves through Preparing, Ready for pickup and Collected and then appears under Completed.", source: "stated", where: "Order tracker labels; Orders has Active and Completed tabs." },
-  { id: "AC-10", text: "Five tabs open five screens, and Back returns to the screen the person came from.", source: "auditor", where: "Tabs are visible; the Back behaviour is an Android norm, not stated by the app." },
-  { id: "AC-11", text: "A Notifications screen exists and explains an empty state.", source: "auditor", where: "The bell opens Notifications; Settings lists Order Updates and Promotions." },
-  { id: "AC-12", text: "FAQ, Contact Support, Settings, About and Payment Methods are reachable from Account.", source: "auditor", where: "Account menu entries; no written rule." },
+  {"id": "AC-1", "source": "stated", "given": "the person has allowed location access", "when": "they open Select Store", "then": "stores are listed by distance from their position and each store’s menu can be chosen", "where": "Location screen: “Enabling Location Services allows us to… Show nearby stores and the products available on their menus.”"},
+  {"id": "AC-2", "source": "stated", "given": "a store is closed", "when": "the person looks at Select Store", "then": "the store shows a Closed tag and “Select this store” stays disabled", "where": "Select Store shows distances, a Closed chip, and a disabled “Select this store”."},
+  {"id": "AC-3", "source": "stated", "given": "a drink cannot be ordered at the chosen store", "when": "the person views the menu", "then": "the drink is marked Unavailable and cannot be added", "where": "Menu badge “Unavailable” on a card."},
+  {"id": "AC-4", "source": "auditor", "given": "the person has added a drink to the basket", "when": "they open the basket or checkout", "then": "the item is listed and the total equals quantity × price", "where": "Auditor’s expectation of ordinary basket behaviour; the app states no rule."},
+  {"id": "AC-5", "source": "auditor", "given": "the basket holds one item", "when": "the person opens checkout", "then": "it shows the pickup store and time, the item, vouchers and payment, and Place Order is enabled only after a payment method is chosen", "where": "Describes what the checkout screen shows; not a written rule."},
+  {"id": "AC-6", "source": "stated", "given": "an order of ₱50 or more is completed", "when": "the order is credited", "then": "one matcha leaf is added for every ₱50 spent, on any product", "where": "Loyalty Program › How It Works: “Earn one (1) matcha leaf for every ₱50 spent on any product”; FAQ: leaves are “automatically added to your account with every purchase”."},
+  {"id": "AC-7", "source": "stated", "given": "the person has a number of leaves", "when": "they open Loyalty Program", "then": "their tier matches the ranges 0–90, 91–200, 201–340 and 341–500+, and the card says how many leaves are left to the next tier", "where": "Loyalty Program › How It Works lists the ranges; the card reads “You are N matcha leaves away from the next tier.”"},
+  {"id": "AC-8", "source": "auditor", "given": "the person opens My Wallet", "when": "the history lists top-ups and payments", "then": "they add up to the balance and the balance does not exceed ₱20,000", "where": "“Max Balance: ₱20,000” is on the card; the history rule is the auditor’s expectation."},
+  {"id": "AC-9", "source": "stated", "given": "an order has been placed", "when": "it is prepared and collected", "then": "the tracker shows Preparing, then Ready for pickup, then Collected, and the order then appears under Completed", "where": "Order tracker labels; Orders has Active and Completed tabs."},
+  {"id": "AC-10", "source": "auditor", "given": "the person opened a screen from another screen", "when": "they press the Back key or the on-screen back arrow", "then": "they return to the screen they came from, and the five bottom tabs each open their own screen", "where": "Tabs are visible; the Back behaviour is an Android norm, not stated by the app."},
+  {"id": "AC-11", "source": "auditor", "given": "the person has no notifications", "when": "they open Notifications", "then": "the screen says it is empty and what notifications are for", "where": "The bell opens Notifications; Settings lists Order Updates and Promotions."},
+  {"id": "AC-12", "source": "auditor", "given": "the person is signed in", "when": "they open Account", "then": "FAQ, Contact Support, Settings, About and Payment Methods each open", "where": "Account menu entries; no written rule."},
 ]
 
 const ranges: [number, number, string][] = [
@@ -155,5 +157,5 @@ export function criterionFor(caseId: string): string {
   const hit = ranges.find(([lo, hi]) => n >= lo && n <= hi)
   if (!hit) return "None. This is a technique-driven or technical check (origin: Strategy)."
   const c = criteria.find((x) => x.id === hit[2])!
-  return `${c.id}: ${c.text}`
+  return `${c.id}: Given ${c.given}, when ${c.when}, then ${c.then}.`
 }
